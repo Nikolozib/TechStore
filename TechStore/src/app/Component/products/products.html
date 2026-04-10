@@ -1,0 +1,28 @@
+<div class="Main" id="products">
+  <h2 class="headline">Our Products</h2>
+
+  <div class="carousel">
+    <button class="arrow left" (click)="prev()">‹</button>
+
+    <div class="cards">
+      <div
+        class="cardContainer"
+        *ngFor="let product of products; let i = index"
+        [style.transform]="
+          'translateX(' + getOffset(i) * 420 + 'px) scale(' + (i === activeIndex ? 1 : 0.88) + ')'
+        "
+        [class.active]="i === activeIndex"
+      >
+        <div class="card">
+          <img [src]="product.imageURL" alt="{{ product.productName }}" />
+          <h4>{{ product.productName }}</h4>
+          <button class="ProductInfo" [routerLink]="['/products', product.productID]">View Product</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="arrow right" (click)="next()">›</button>
+  </div>
+
+  <button class="view-all" routerLink="/products">View All</button>
+</div>

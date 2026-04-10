@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  width: 260px;
+}
+
+.filter-box {
+  background: #f7f1e6;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h3 {
+  font-size: 18px;
+  color: #4d4d3b;
+}
+
+label {
+  font-size: 14px;
+  color: #4d4d3b;
+}
+
+select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* RANGE */
+
+.range-container {
+  position: relative;
+  height: 36px;
+}
+
+.range-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  width: 100%;
+  background: #d6cfb9;
+  border-radius: 6px;
+}
+
+.range-container input[type="range"] {
+  position: absolute;
+  width: 100%;
+  height: 36px;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+
+.range-container input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 14px;
+  height: 22px;
+  background: #4d4d3b;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.range-container input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 22px;
+  background: #4d4d3b;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* VALUES */
+
+.price-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #4d4d3b;
+}
+
+/* BUTTON */
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #4d4d3b;
+  background: transparent;
+  color: #4d4d3b;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #4d4d3b;
+  color: white;
+}

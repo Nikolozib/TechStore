@@ -1,0 +1,106 @@
+<!-- ALTERNATIVE VERSION: If you want to keep the login modal instead of redirecting -->
+
+<app-header></app-header>
+
+<!-- Keep the modal if you prefer showing a popup instead of redirecting to login page -->
+<app-login-required-modal *ngIf="showAuthModal" (close)="showAuthModal = false">
+</app-login-required-modal>
+
+<div *ngIf="isLoadingProduct" class="details-wrapper">
+  <div class="info-box">
+    <h1>Loading product…</h1>
+    <p>Please wait.</p>
+  </div>
+</div>
+
+<div *ngIf="!isLoadingProduct && loadError" class="details-wrapper">
+  <div class="info-box">
+    <h1>Couldn’t load product</h1>
+    <p>{{ loadError }}</p>
+    <div class="divider"></div>
+    <button class="add-to-cart-btn" (click)="retryLoad()">Try again</button>
+    <button class="add-to-cart-btn" style="margin-left: 10px" [routerLink]="['/products']">
+      Back to products
+    </button>
+  </div>
+</div>
+
+<div *ngIf="!isLoadingProduct && product" class="details-wrapper">
+  <div class="image-box">
+    <img [src]="product.imageURL" [alt]="product.productName" />
+  </div>
+
+  <div class="info-box">
+    <h1>{{ product.productName }}</h1>
+    <h2>${{ product.price }}</h2>
+    <div class="divider"></div>
+    <p>{{ product.description || 'No description available.' }}</p>
+
+    <button 
+      class="add-to-cart-btn" 
+      (click)="addToCart()"
+      [disabled]="buttonDisabled">
+      {{ buttonText }}
+    </button>
+  </div>
+</div>
+
+<div class="faq-section">
+  <div class="faq-container">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(0)">
+        <span>What is the warranty period?</span>
+        <span class="toggle-icon">{{ openFAQ === 0 ? '-' : '+' }}</span>
+      </div>
+      <div class="faq-answer" *ngIf="openFAQ === 0">
+        <p>
+          This product comes with a standard 1-year manufacturer's warranty covering defects in
+          materials and workmanship.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(1)">
+        <span>What are the shipping options?</span>
+        <span class="toggle-icon">{{ openFAQ === 1 ? '-' : '+' }}</span>
+      </div>
+      <div class="faq-answer" *ngIf="openFAQ === 1">
+        <p>
+          We offer standard shipping (5-7 business days) and express shipping (2-3 business days) to
+          most locations.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(2)">
+        <span>Is this product compatible with...?</span>
+        <span class="toggle-icon">{{ openFAQ === 2 ? '-' : '+' }}</span>
+      </div>
+      <div class="faq-answer" *ngIf="openFAQ === 2">
+        <p>
+          Please check the specifications section above for compatibility details with other devices
+          and systems.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(3)">
+        <span>Can I return this product?</span>
+        <span class="toggle-icon">{{ openFAQ === 3 ? '-' : '+' }}</span>
+      </div>
+      <div class="faq-answer" *ngIf="openFAQ === 3">
+        <p>
+          Yes, we offer a 30-day money-back guarantee. If you're not satisfied, return it for a full
+          refund with no questions asked.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

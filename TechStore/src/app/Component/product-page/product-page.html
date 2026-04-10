@@ -1,0 +1,10 @@
+<div class="page">
+  <app-header></app-header>
+
+  <main class="content">
+    <app-filter [categories]="categories" (apply)="onFilterChange($event)"></app-filter>
+    <app-product-list [products]="filteredProducts"></app-product-list>
+  </main>
+
+  <app-footer></app-footer>
+</div>

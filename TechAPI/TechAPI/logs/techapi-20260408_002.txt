@@ -1,0 +1,12 @@
+2026-04-08 19:07:54.638 +04:00 [INF] Starting TechStore API
+2026-04-08 19:07:54.768 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-08 19:07:54.772 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-08 19:07:54.857 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-08 19:07:54.873 +04:00 [INF] Hosting environment: Development
+2026-04-08 19:07:54.882 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI
+2026-04-08 19:08:01.876 +04:00 [INF] Starting TechStore API
+2026-04-08 19:08:01.996 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-08 19:08:02.002 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-08 19:08:02.089 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-08 19:08:02.108 +04:00 [INF] Hosting environment: Development
+2026-04-08 19:08:02.116 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI

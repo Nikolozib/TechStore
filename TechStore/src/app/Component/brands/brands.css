@@ -1,0 +1,82 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* MAIN CONTAINER */
+.Cont {
+    width: 100%;
+    padding: 80px 12%;
+    background-color: #FBF7EC;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+
+/* TITLE */
+.Cont h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #4d4d3b;
+}
+
+/* DESCRIPTION */
+.Cont h4 {
+    max-width: 900px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #4d4d3b;
+}
+
+.Cont h5 {
+    color: #4d4d3b;
+}
+
+/* BRANDS WRAPPER */
+.Brand-Cont {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+/* SINGLE BRAND ROW */
+.Brand-Cont>div {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* LOGO */
+.Brand-Cont img {
+    width: 180px;
+    height: auto;
+    opacity: 0.85;
+    transition: 0.3s ease;
+}
+
+/* TEXT */
+.Brand-Cont h5 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #3a3a32;
+    max-width: 700px;
+}
+
+/* LAST ITEM BORDER REMOVE */
+.Brand-Cont>div:last-child {
+    border-bottom: none;
+}
+
+svg {
+    width: 180px;
+    height: auto;
+}

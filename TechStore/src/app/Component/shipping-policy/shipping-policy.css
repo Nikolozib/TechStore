@@ -1,0 +1,106 @@
+:root{
+  --accent: #4d4d3b;
+  --bg: #FBF7EC;
+  --card-bg: #ffffff;
+  --muted: #6b6b5e;
+}
+
+a
+{
+    cursor: pointer;
+}
+
+/* Page basics */
+.policy-page {
+  background: var(--bg);
+  color: var(--accent);
+  min-height: calc(100vh - 120px);
+  padding: 40px 20px;
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+}
+
+/* container centers content */
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(77,77,59,0.06);
+}
+
+/* header */
+.policy-header {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.policy-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800; /* bold */
+  letter-spacing: 0.2px;
+  color: var(--accent);
+}
+
+.updated {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* lead paragraph */
+.lead {
+  font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* sections */
+.policy-content h2 {
+  font-size: 18px;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.policy-content p,
+.policy-content li {
+  color: #333;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+/* lists */
+.policy-content ul {
+  margin: 10px 0 12px 20px;
+}
+
+/* footer */
+.policy-footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(77,77,59,0.08);
+  color: var(--muted);
+}
+
+.policy-footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .container {
+    padding: 18px;
+  }
+
+  .policy-header h1 {
+    font-size: 22px;
+  }
+}

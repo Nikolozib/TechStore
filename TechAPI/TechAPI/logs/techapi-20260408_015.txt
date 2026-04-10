@@ -1,0 +1,52 @@
+2026-04-08 19:50:29.442 +04:00 [INF] Starting TechStore API
+2026-04-08 19:50:29.550 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-08 19:50:29.553 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-08 19:50:29.632 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-08 19:50:29.634 +04:00 [INF] Hosting environment: Development
+2026-04-08 19:50:29.635 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI
+2026-04-08 19:50:30.352 +04:00 [INF] HTTP GET / responded 404 in 16.1225 ms
+2026-04-08 19:50:40.743 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:50:41.292 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-04-08 19:50:41.604 +04:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-04-08 19:50:42.040 +04:00 [INF] Executed DbCommand (51ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:50:42.117 +04:00 [INF] HTTP GET /api/Products responded 200 in 1505.4446 ms
+2026-04-08 19:50:43.769 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:50:43.839 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:50:43.915 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 163.7695 ms
+2026-04-08 19:50:49.160 +04:00 [INF] HTTP POST /api/Cart responded 401 in 7.7537 ms
+2026-04-08 19:50:51.459 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:50:51.558 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:50:51.565 +04:00 [INF] HTTP GET /api/Products responded 200 in 110.9948 ms
+2026-04-08 19:50:52.492 +04:00 [INF] HTTP GET /api/Cart responded 401 in 1.8101 ms
+2026-04-08 19:51:00.230 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:51:00.238 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:51:00.249 +04:00 [INF] HTTP GET /api/Products responded 200 in 19.9426 ms
+2026-04-08 19:51:01.272 +04:00 [INF] HTTP GET /api/Cart responded 401 in 2.6015 ms
+2026-04-08 19:52:52.545 +04:00 [INF] Starting TechStore API
+2026-04-08 19:52:52.677 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-08 19:52:52.682 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-08 19:52:52.772 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-08 19:52:52.776 +04:00 [INF] Hosting environment: Development
+2026-04-08 19:52:52.779 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI

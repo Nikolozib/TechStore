@@ -1,0 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  background-color: #FBF7EC;
+}
+
+.content {
+  display: flex;
+  gap: 40px;
+  padding: 40px 60px;
+  align-items: flex-start;
+}
+
+app-filter {
+  flex: 0 0 280px;
+}
+
+app-product-list {
+  flex: 1;
+  min-width: 0;
+}

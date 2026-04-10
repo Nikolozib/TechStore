@@ -1,0 +1,86 @@
+<app-header></app-header>
+<div class="cart-container">
+  <h2 class="cart-title">Shopping Cart ({{ getTotalItems() }} items)</h2>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading your cart...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-message">
+    <p>⚠️ {{ error }}</p>
+  </div>
+
+  <!-- Empty Cart State -->
+  <div *ngIf="!isLoading && !error && cartItems.length === 0" class="empty-cart">
+    <div class="empty-cart-icon">🛒</div>
+    <h3>Your cart is empty</h3>
+    <p>Start shopping to add items to your cart!</p>
+    <button class="btn-primary" (click)="continueShopping()">
+      Continue Shopping
+    </button>
+  </div>
+
+  <!-- Cart Items -->
+  <div *ngIf="!isLoading && !error && cartItems.length > 0" class="cart-content">
+    
+    <!-- Cart Items List -->
+    <div class="cart-items-list">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <div class="item-info">
+          <h3>{{ item.productName }}</h3>
+          <p class="item-price">${{ item.price.toFixed(2) }}</p>
+          <p class="item-subtotal">
+            Subtotal: ${{ (item.price * item.quantity).toFixed(2) }}
+          </p>
+        </div>
+
+        <div class="cart-controls">
+          <div class="quantity-controls">
+            <button 
+              class="btn-quantity" 
+              (click)="decrease(item)"
+              [disabled]="item.quantity <= 1">
+              −
+            </button>
+            <span class="quantity">{{ item.quantity }}</span>
+            <button 
+              class="btn-quantity" 
+              (click)="increase(item)">
+              +
+            </button>
+          </div>
+          <button 
+            class="btn-remove" 
+            (click)="remove(item)">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal ({{ getTotalItems() }} items):</span>
+        <span>${{ getTotal().toFixed(2) }}</span>
+      </div>
+      <div class="summary-row total">
+        <strong>Total:</strong>
+        <strong>${{ getTotal().toFixed(2) }}</strong>
+      </div>
+
+      <div class="cart-actions">
+        <button class="btn-secondary" (click)="continueShopping()">
+          Continue Shopping
+        </button>
+        <button class="btn-primary" (click)="checkout()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<app-footer></app-footer>

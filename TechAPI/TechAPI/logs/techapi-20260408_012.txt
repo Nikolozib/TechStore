@@ -1,0 +1,262 @@
+2026-04-08 19:38:24.189 +04:00 [INF] Starting TechStore API
+2026-04-08 19:38:24.297 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-08 19:38:24.301 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-08 19:38:24.377 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-08 19:38:24.380 +04:00 [INF] Hosting environment: Development
+2026-04-08 19:38:24.381 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI
+2026-04-08 19:38:24.961 +04:00 [INF] HTTP GET / responded 404 in 20.1557 ms
+2026-04-08 19:38:27.431 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:38:27.929 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-04-08 19:38:28.267 +04:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-04-08 19:38:28.736 +04:00 [INF] Executed DbCommand (47ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:38:28.806 +04:00 [INF] HTTP GET /api/Products responded 200 in 1514.1838 ms
+2026-04-08 19:38:42.919 +04:00 [INF] Register endpoint called for email: Main@gmail.com
+2026-04-08 19:38:42.927 +04:00 [INF] Registering new user: Main@gmail.com
+2026-04-08 19:38:42.995 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@ToLower='main@gmail.com' (Size = 200)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Email] = @ToLower) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-04-08 19:38:43.221 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='2026-04-08T15:38:43.0739111Z', @p1='main@gmail.com' (Nullable = false) (Size = 200), @p2='I5LVJ1vSE4+DpUHRRqea+Q==:UdPwamAkx7KEkshE64uTupufxQXfz2FTxl3aNPX1X6U=' (Nullable = false) (Size = 500), @p3='Main' (Nullable = false) (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([CreatedDate], [Email], [PasswordHash], [Username])
+OUTPUT INSERTED.[UserID]
+VALUES (@p0, @p1, @p2, @p3);
+2026-04-08 19:38:43.255 +04:00 [INF] User registered successfully: 1020 - main@gmail.com
+2026-04-08 19:38:43.283 +04:00 [INF] HTTP POST /api/Auth/register responded 200 in 404.8018 ms
+2026-04-08 19:38:43.327 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:38:43.411 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:38:43.419 +04:00 [INF] HTTP GET /api/Products responded 200 in 95.7490 ms
+2026-04-08 19:38:45.868 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:38:45.897 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:38:45.942 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 88.4615 ms
+2026-04-08 19:39:01.285 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:39:01.294 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:39:01.308 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 23.5801 ms
+2026-04-08 19:39:03.474 +04:00 [INF] HTTP GET /api/Cart responded 401 in 9.4010 ms
+2026-04-08 19:39:09.804 +04:00 [INF] HTTP GET /api/Cart responded 401 in 11.0998 ms
+2026-04-08 19:39:10.673 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:39:10.682 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:39:10.689 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 16.8910 ms
+2026-04-08 19:39:15.400 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:39:15.405 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:39:15.415 +04:00 [INF] HTTP GET /api/Products responded 200 in 14.8361 ms
+2026-04-08 19:39:17.914 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:39:17.920 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:39:17.927 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 13.1529 ms
+2026-04-08 19:39:32.359 +04:00 [INF] HTTP POST /api/Cart responded 401 in 2.4249 ms
+2026-04-08 19:40:27.348 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:40:27.354 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:40:27.369 +04:00 [INF] HTTP GET /api/Products responded 200 in 21.0450 ms
+2026-04-08 19:40:44.578 +04:00 [INF] Register endpoint called for email: NIku@gmali.com
+2026-04-08 19:40:44.581 +04:00 [INF] Registering new user: NIku@gmali.com
+2026-04-08 19:40:44.587 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@ToLower='niku@gmali.com' (Size = 200)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Email] = @ToLower) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-04-08 19:40:44.631 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@p0='2026-04-08T15:40:44.6274351Z', @p1='niku@gmali.com' (Nullable = false) (Size = 200), @p2='131rBZ+NZcvMzlm5nJ1QHg==:1nCX66Jmq4RkdIO3o9bY0Y2qqY1bIDHR6zDPBm6/pN8=' (Nullable = false) (Size = 500), @p3='fasfasfk' (Nullable = false) (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([CreatedDate], [Email], [PasswordHash], [Username])
+OUTPUT INSERTED.[UserID]
+VALUES (@p0, @p1, @p2, @p3);
+2026-04-08 19:40:44.638 +04:00 [INF] User registered successfully: 1021 - niku@gmali.com
+2026-04-08 19:40:44.641 +04:00 [INF] HTTP POST /api/Auth/register responded 200 in 64.2070 ms
+2026-04-08 19:40:44.664 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:40:44.675 +04:00 [INF] Executed DbCommand (7ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:40:44.682 +04:00 [INF] HTTP GET /api/Products responded 200 in 18.7755 ms
+2026-04-08 19:40:53.065 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:40:53.076 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:40:53.089 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 24.4998 ms
+2026-04-08 19:40:59.983 +04:00 [INF] HTTP POST /api/Cart responded 401 in 0.1338 ms
+2026-04-08 19:42:10.275 +04:00 [INF] Starting TechStore API
+2026-04-08 19:42:10.396 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-08 19:42:10.400 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-08 19:42:10.481 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-08 19:42:10.484 +04:00 [INF] Hosting environment: Development
+2026-04-08 19:42:10.485 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI
+2026-04-08 19:42:11.058 +04:00 [INF] HTTP GET / responded 404 in 17.9775 ms
+2026-04-08 19:45:01.305 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:45:01.771 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-04-08 19:45:02.137 +04:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-04-08 19:45:02.638 +04:00 [INF] Executed DbCommand (48ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:45:02.694 +04:00 [INF] HTTP GET /api/Products responded 200 in 1539.7655 ms
+2026-04-08 19:45:05.509 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:45:05.540 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:45:05.549 +04:00 [INF] HTTP GET /api/Products responded 200 in 45.3502 ms
+2026-04-08 19:45:22.801 +04:00 [INF] Register endpoint called for email: NikuVar@gmail.com
+2026-04-08 19:45:22.812 +04:00 [INF] Registering new user: NikuVar@gmail.com
+2026-04-08 19:45:22.917 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@ToLower='nikuvar@gmail.com' (Size = 200)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Email] = @ToLower) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-04-08 19:45:23.122 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@p0='2026-04-08T15:45:22.9586462Z', @p1='nikuvar@gmail.com' (Nullable = false) (Size = 200), @p2='CEHDpDs+jkZ9JNpvxTGOgQ==:UIX2y+/IrfpOwhThFkPOZOYjl82DD9WgoShgyigF6eU=' (Nullable = false) (Size = 500), @p3='Nikolozi' (Nullable = false) (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([CreatedDate], [Email], [PasswordHash], [Username])
+OUTPUT INSERTED.[UserID]
+VALUES (@p0, @p1, @p2, @p3);
+2026-04-08 19:45:23.161 +04:00 [INF] User registered successfully: 1022 - nikuvar@gmail.com
+2026-04-08 19:45:23.189 +04:00 [INF] HTTP POST /api/Auth/register responded 200 in 421.4567 ms
+2026-04-08 19:45:23.234 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:45:23.246 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:45:23.261 +04:00 [INF] HTTP GET /api/Products responded 200 in 30.4622 ms
+2026-04-08 19:45:25.566 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:45:25.596 +04:00 [INF] Executed DbCommand (3ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:45:25.630 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 79.6073 ms
+2026-04-08 19:45:31.341 +04:00 [INF] HTTP POST /api/Cart responded 401 in 6.2386 ms
+2026-04-08 19:45:35.628 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:45:35.636 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:45:35.644 +04:00 [INF] HTTP GET /api/Products responded 200 in 16.1224 ms
+2026-04-08 19:46:26.622 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:46:26.630 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:46:26.636 +04:00 [INF] HTTP GET /api/Products responded 200 in 15.1892 ms
+2026-04-08 19:46:44.054 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:46:44.063 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:46:44.073 +04:00 [INF] HTTP GET /api/Products responded 200 in 19.6641 ms
+2026-04-08 19:47:04.094 +04:00 [INF] Register endpoint called for email: Nguiabog@gmail.com
+2026-04-08 19:47:04.100 +04:00 [INF] Registering new user: Nguiabog@gmail.com
+2026-04-08 19:47:04.108 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@ToLower='nguiabog@gmail.com' (Size = 200)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Email] = @ToLower) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-04-08 19:47:04.167 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='2026-04-08T15:47:04.1606745Z', @p1='nguiabog@gmail.com' (Nullable = false) (Size = 200), @p2='A7t1XnE4eMSu4c+4R2/v0g==:nZXyOnRaJz9c69CuLUT1xNZbUbIVr8RpWH6ejhfDKmU=' (Nullable = false) (Size = 500), @p3='BUAGBoagb' (Nullable = false) (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([CreatedDate], [Email], [PasswordHash], [Username])
+OUTPUT INSERTED.[UserID]
+VALUES (@p0, @p1, @p2, @p3);
+2026-04-08 19:47:04.188 +04:00 [INF] User registered successfully: 1023 - nguiabog@gmail.com
+2026-04-08 19:47:04.199 +04:00 [INF] HTTP POST /api/Auth/register responded 200 in 107.3083 ms
+2026-04-08 19:47:04.224 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:47:04.232 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:47:04.236 +04:00 [INF] HTTP GET /api/Products responded 200 in 12.5883 ms
+2026-04-08 19:47:06.295 +04:00 [INF] Getting product by ID: 1
+2026-04-08 19:47:06.319 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@id='1'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM [Products] AS [p]
+LEFT JOIN [Categories] AS [c] ON [p].[CategoryID] = [c].[CategoryID]
+WHERE [p].[ProductID] = @id
+2026-04-08 19:47:06.331 +04:00 [INF] HTTP GET /api/Products/1 responded 200 in 36.2628 ms
+2026-04-08 19:47:14.121 +04:00 [INF] HTTP POST /api/Cart responded 401 in 2.3697 ms
+2026-04-08 19:47:20.875 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-08 19:47:20.888 +04:00 [INF] Executed DbCommand (5ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-08 19:47:20.897 +04:00 [INF] HTTP GET /api/Products responded 200 in 22.1461 ms

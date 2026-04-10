@@ -1,0 +1,602 @@
+2026-04-10 00:00:02.996 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:03.004 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:03.009 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:03.013 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:03.018 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:03.025 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:03.028 +04:00 [INF] HTTP GET /api/Cart responded 200 in 32.0537 ms
+2026-04-10 00:00:15.369 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:15.373 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:15.375 +04:00 [INF] Updating cart: UserId=1024, CartId=21
+2026-04-10 00:00:15.377 +04:00 [INF] Updating cart quantity: CartId=21, NewQuantity=2
+2026-04-10 00:00:15.381 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@cartId='21', @userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[CartID], [c].[AddedDate], [c].[ProductID], [c].[Quantity], [c].[UserID]
+FROM [Carts] AS [c]
+WHERE [c].[CartID] = @cartId AND [c].[UserID] = @userId
+2026-04-10 00:00:15.385 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='21', @p0='2'], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Carts] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [CartID] = @p1;
+2026-04-10 00:00:15.390 +04:00 [INF] Cart item updated successfully: CartId=21, NewQuantity=2
+2026-04-10 00:00:15.391 +04:00 [INF] HTTP PUT /api/Cart/21 responded 204 in 22.0352 ms
+2026-04-10 00:00:15.399 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:15.401 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:15.402 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:15.406 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:15.409 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:15.413 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:15.415 +04:00 [INF] HTTP GET /api/Cart responded 200 in 16.0750 ms
+2026-04-10 00:00:15.583 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:15.585 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:15.587 +04:00 [INF] Updating cart: UserId=1024, CartId=21
+2026-04-10 00:00:15.589 +04:00 [INF] Updating cart quantity: CartId=21, NewQuantity=3
+2026-04-10 00:00:15.592 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@cartId='21', @userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[CartID], [c].[AddedDate], [c].[ProductID], [c].[Quantity], [c].[UserID]
+FROM [Carts] AS [c]
+WHERE [c].[CartID] = @cartId AND [c].[UserID] = @userId
+2026-04-10 00:00:15.596 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p1='21', @p0='3'], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Carts] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [CartID] = @p1;
+2026-04-10 00:00:15.600 +04:00 [INF] Cart item updated successfully: CartId=21, NewQuantity=3
+2026-04-10 00:00:15.602 +04:00 [INF] HTTP PUT /api/Cart/21 responded 204 in 19.6942 ms
+2026-04-10 00:00:15.614 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:15.617 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:15.620 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:15.622 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:15.625 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:15.630 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:15.633 +04:00 [INF] HTTP GET /api/Cart responded 200 in 19.2718 ms
+2026-04-10 00:00:15.886 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:15.889 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:15.890 +04:00 [INF] Updating cart: UserId=1024, CartId=21
+2026-04-10 00:00:15.892 +04:00 [INF] Updating cart quantity: CartId=21, NewQuantity=4
+2026-04-10 00:00:15.895 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@cartId='21', @userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[CartID], [c].[AddedDate], [c].[ProductID], [c].[Quantity], [c].[UserID]
+FROM [Carts] AS [c]
+WHERE [c].[CartID] = @cartId AND [c].[UserID] = @userId
+2026-04-10 00:00:15.900 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='21', @p0='4'], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Carts] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [CartID] = @p1;
+2026-04-10 00:00:15.904 +04:00 [INF] Cart item updated successfully: CartId=21, NewQuantity=4
+2026-04-10 00:00:15.906 +04:00 [INF] HTTP PUT /api/Cart/21 responded 204 in 19.5531 ms
+2026-04-10 00:00:15.914 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:15.915 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:15.917 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:15.919 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:15.921 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:15.924 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:15.926 +04:00 [INF] HTTP GET /api/Cart responded 200 in 11.7304 ms
+2026-04-10 00:00:16.594 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:16.598 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:16.599 +04:00 [INF] Updating cart: UserId=1024, CartId=21
+2026-04-10 00:00:16.601 +04:00 [INF] Updating cart quantity: CartId=21, NewQuantity=3
+2026-04-10 00:00:16.604 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@cartId='21', @userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[CartID], [c].[AddedDate], [c].[ProductID], [c].[Quantity], [c].[UserID]
+FROM [Carts] AS [c]
+WHERE [c].[CartID] = @cartId AND [c].[UserID] = @userId
+2026-04-10 00:00:16.609 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='21', @p0='3'], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Carts] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [CartID] = @p1;
+2026-04-10 00:00:16.612 +04:00 [INF] Cart item updated successfully: CartId=21, NewQuantity=3
+2026-04-10 00:00:16.614 +04:00 [INF] HTTP PUT /api/Cart/21 responded 204 in 19.5619 ms
+2026-04-10 00:00:16.622 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:16.624 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:16.625 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:16.627 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:16.629 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:16.633 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:16.635 +04:00 [INF] HTTP GET /api/Cart responded 200 in 12.6823 ms
+2026-04-10 00:00:16.765 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:16.766 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:16.769 +04:00 [INF] Updating cart: UserId=1024, CartId=21
+2026-04-10 00:00:16.772 +04:00 [INF] Updating cart quantity: CartId=21, NewQuantity=2
+2026-04-10 00:00:16.775 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@cartId='21', @userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[CartID], [c].[AddedDate], [c].[ProductID], [c].[Quantity], [c].[UserID]
+FROM [Carts] AS [c]
+WHERE [c].[CartID] = @cartId AND [c].[UserID] = @userId
+2026-04-10 00:00:16.780 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='21', @p0='2'], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Carts] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [CartID] = @p1;
+2026-04-10 00:00:16.784 +04:00 [INF] Cart item updated successfully: CartId=21, NewQuantity=2
+2026-04-10 00:00:16.787 +04:00 [INF] HTTP PUT /api/Cart/21 responded 204 in 22.6463 ms
+2026-04-10 00:00:16.797 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:16.800 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:16.801 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:16.803 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:16.806 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:16.816 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:16.819 +04:00 [INF] HTTP GET /api/Cart responded 200 in 21.7689 ms
+2026-04-10 00:00:16.980 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:16.983 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:16.986 +04:00 [INF] Updating cart: UserId=1024, CartId=21
+2026-04-10 00:00:16.988 +04:00 [INF] Updating cart quantity: CartId=21, NewQuantity=1
+2026-04-10 00:00:16.991 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@cartId='21', @userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[CartID], [c].[AddedDate], [c].[ProductID], [c].[Quantity], [c].[UserID]
+FROM [Carts] AS [c]
+WHERE [c].[CartID] = @cartId AND [c].[UserID] = @userId
+2026-04-10 00:00:16.997 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='21', @p0='1'], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Carts] SET [Quantity] = @p0
+OUTPUT 1
+WHERE [CartID] = @p1;
+2026-04-10 00:00:17.004 +04:00 [INF] Cart item updated successfully: CartId=21, NewQuantity=1
+2026-04-10 00:00:17.007 +04:00 [INF] HTTP PUT /api/Cart/21 responded 204 in 26.5634 ms
+2026-04-10 00:00:17.015 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:17.017 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:17.019 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:17.020 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:17.026 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:17.034 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:17.037 +04:00 [INF] HTTP GET /api/Cart responded 200 in 21.8652 ms
+2026-04-10 00:00:21.022 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:21.022 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:21.027 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-10 00:00:21.028 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:21.032 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:21.033 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-10 00:00:21.037 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:21.041 +04:00 [INF] HTTP GET /api/Products responded 200 in 18.5589 ms
+2026-04-10 00:00:21.045 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:21.049 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:21.052 +04:00 [INF] HTTP GET /api/Cart responded 200 in 29.5606 ms
+2026-04-10 00:00:21.058 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:21.060 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:21.062 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:21.064 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:21.066 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:21.070 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:21.073 +04:00 [INF] HTTP GET /api/Cart responded 200 in 14.4887 ms
+2026-04-10 00:00:28.881 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:00:28.884 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:00:28.886 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:28.888 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:00:28.891 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:00:28.896 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:00:28.900 +04:00 [INF] HTTP GET /api/Cart responded 200 in 18.5352 ms
+2026-04-10 00:04:42.766 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:04:42.766 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:04:42.770 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:04:42.771 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-10 00:04:42.774 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:04:42.778 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:04:42.825 +04:00 [INF] Executed DbCommand (9ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-10 00:04:42.826 +04:00 [INF] Executed DbCommand (6ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:04:42.833 +04:00 [INF] HTTP GET /api/Products responded 200 in 66.8199 ms
+2026-04-10 00:04:42.834 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:04:42.841 +04:00 [INF] HTTP GET /api/Cart responded 200 in 74.5311 ms
+2026-04-10 00:04:42.847 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:04:42.850 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:04:42.853 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:04:42.856 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:04:42.859 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:04:42.863 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:04:42.866 +04:00 [INF] HTTP GET /api/Cart responded 200 in 18.8622 ms
+2026-04-10 00:06:04.278 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:04.279 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:04.282 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:04.283 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-10 00:06:04.287 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:04.289 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-10 00:06:04.291 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:04.297 +04:00 [INF] HTTP GET /api/Products responded 200 in 18.8831 ms
+2026-04-10 00:06:04.299 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:04.307 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:04.310 +04:00 [INF] HTTP GET /api/Cart responded 200 in 32.0531 ms
+2026-04-10 00:06:04.316 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:04.319 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:04.321 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:04.323 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:04.327 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:04.332 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:04.335 +04:00 [INF] HTTP GET /api/Cart responded 200 in 18.3587 ms
+2026-04-10 00:06:27.886 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:27.890 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:27.893 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.895 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.899 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:27.904 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:27.907 +04:00 [INF] HTTP GET /api/Cart responded 200 in 21.5497 ms
+2026-04-10 00:06:27.915 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:27.917 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:27.919 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.921 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.924 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:27.928 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:27.931 +04:00 [INF] HTTP GET /api/Cart responded 200 in 16.5015 ms
+2026-04-10 00:06:27.938 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:27.940 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:27.941 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.943 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.946 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:27.951 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:27.953 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.6821 ms
+2026-04-10 00:06:27.960 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:27.962 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:27.964 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.966 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.969 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:27.973 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:27.976 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.8450 ms
+2026-04-10 00:06:27.982 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:06:27.984 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:06:27.986 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.988 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:06:27.991 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:06:27.995 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:06:27.998 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.7702 ms
+2026-04-10 00:13:19.288 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:19.291 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:19.293 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:19.295 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:19.337 +04:00 [INF] Executed DbCommand (8ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:19.344 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:19.347 +04:00 [INF] HTTP GET /api/Cart responded 200 in 58.8908 ms
+2026-04-10 00:13:19.352 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:19.355 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:19.357 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:19.359 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:19.362 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:19.368 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:19.370 +04:00 [INF] HTTP GET /api/Cart responded 200 in 18.2626 ms
+2026-04-10 00:13:29.582 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:29.585 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:29.587 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:29.589 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:29.592 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:29.598 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:29.600 +04:00 [INF] HTTP GET /api/Cart responded 200 in 18.5514 ms
+2026-04-10 00:13:29.605 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:29.607 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:29.609 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:29.611 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:29.614 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:29.619 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:29.622 +04:00 [INF] HTTP GET /api/Cart responded 200 in 16.6034 ms
+2026-04-10 00:13:35.581 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:35.584 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:35.587 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:35.589 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:35.593 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:35.598 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:35.600 +04:00 [INF] HTTP GET /api/Cart responded 200 in 19.8120 ms
+2026-04-10 00:13:35.608 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:35.610 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:35.612 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:35.614 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:35.616 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:35.620 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:35.623 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.2518 ms
+2026-04-10 00:13:48.428 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:48.491 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:48.512 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:48.514 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:48.517 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:48.520 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:48.522 +04:00 [INF] HTTP GET /api/Cart responded 200 in 93.6289 ms
+2026-04-10 00:13:48.526 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:48.528 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:48.529 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:48.531 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:48.533 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:48.537 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:48.539 +04:00 [INF] HTTP GET /api/Cart responded 200 in 12.6263 ms
+2026-04-10 00:13:54.236 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:54.237 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:54.241 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:54.242 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-10 00:13:54.245 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:54.250 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:54.252 +04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-10 00:13:54.257 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:54.258 +04:00 [INF] HTTP GET /api/Products responded 200 in 21.3011 ms
+2026-04-10 00:13:54.264 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:54.269 +04:00 [INF] HTTP GET /api/Cart responded 200 in 33.3723 ms
+2026-04-10 00:13:54.277 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:54.279 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:54.281 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:54.283 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:54.285 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:54.290 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:54.292 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.5333 ms
+2026-04-10 00:13:55.220 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:55.223 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:55.225 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:55.229 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:55.232 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:55.243 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:55.246 +04:00 [INF] HTTP GET /api/Cart responded 200 in 26.2339 ms
+2026-04-10 00:13:55.250 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:55.253 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:55.255 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:55.257 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:55.259 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:55.263 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:55.266 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.3286 ms
+2026-04-10 00:13:55.271 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:13:55.273 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:13:55.275 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:55.277 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:13:55.280 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:13:55.285 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:13:55.287 +04:00 [INF] HTTP GET /api/Cart responded 200 in 16.4061 ms
+2026-04-10 00:14:05.276 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:14:05.279 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:05.282 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:05.284 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:05.287 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:14:05.293 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:14:05.296 +04:00 [INF] HTTP GET /api/Cart responded 200 in 19.1493 ms
+2026-04-10 00:14:05.301 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:14:05.304 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:05.308 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:05.311 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:05.314 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:14:05.319 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:14:05.322 +04:00 [INF] HTTP GET /api/Cart responded 200 in 21.0849 ms
+2026-04-10 00:14:10.274 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:14:10.277 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:10.279 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:10.281 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:10.285 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:14:10.289 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:14:10.292 +04:00 [INF] HTTP GET /api/Cart responded 200 in 18.3229 ms
+2026-04-10 00:14:10.299 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:14:10.301 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:10.303 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:10.305 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:10.308 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:14:10.312 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:14:10.315 +04:00 [INF] HTTP GET /api/Cart responded 200 in 16.4711 ms
+2026-04-10 00:14:14.545 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:14.546 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:14:14.553 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-10 00:14:14.553 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:14.558 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-10 00:14:14.558 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:14.566 +04:00 [INF] HTTP GET /api/Products responded 200 in 21.0006 ms
+2026-04-10 00:14:14.566 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:14.574 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:14:14.579 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:14:14.581 +04:00 [INF] HTTP GET /api/Cart responded 200 in 35.5829 ms
+2026-04-10 00:14:14.588 +04:00 [INF] Cart request received. Has Authorization header: true
+2026-04-10 00:14:14.590 +04:00 [INF] Token validated for UserID: 1024
+2026-04-10 00:14:14.592 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:14.593 +04:00 [INF] Getting cart for user: 1024
+2026-04-10 00:14:14.596 +04:00 [INF] Executed DbCommand (0ms) [Parameters=[@userId='1024'], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[CartID], [c].[ProductID], [p].[ProductName], [p].[ImageURL] AS [ProductImage], [p].[Price], [c].[Quantity], [c].[AddedDate]
+FROM [Carts] AS [c]
+INNER JOIN [Products] AS [p] ON [c].[ProductID] = [p].[ProductID]
+WHERE [c].[UserID] = @userId
+ORDER BY [c].[AddedDate] DESC
+2026-04-10 00:14:14.601 +04:00 [INF] Found 1 cart items for user: 1024
+2026-04-10 00:14:14.603 +04:00 [INF] HTTP GET /api/Cart responded 200 in 15.2257 ms

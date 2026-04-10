@@ -1,0 +1,44 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a class="back-link" routerLink="/home">← Back</a>
+    </div>
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to continue shopping</p>
+
+    <form (ngSubmit)="onLogin()">
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Email"
+        autocomplete="email"
+        required
+      />
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      />
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Signing in…' : 'Sign In' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      Don’t have an account?
+      <a routerLink="/sign-up">Create one</a>
+    </p>
+
+    <div class="home-row">
+      <a class="home-btn" routerLink="/home">Go to Home</a>
+    </div>
+  </div>
+</div>

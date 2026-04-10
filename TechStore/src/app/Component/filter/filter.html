@@ -1,0 +1,40 @@
+<div class="filter-box">
+  <h3>Filter Products</h3>
+
+  <label>Category</label>
+  <select [(ngModel)]="category">
+    <option value="">All</option>
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+  </select>
+
+  <label>Price Range</label>
+
+  <div class="range-container">
+    <div class="range-bar"></div>
+
+    <input
+      type="range"
+      min="0"
+      max="3000"
+      step="50"
+      [value]="minPrice"
+      (input)="updateMinPrice($event)"
+    />
+
+    <input
+      type="range"
+      min="0"
+      max="3000"
+      step="50"
+      [value]="maxPrice"
+      (input)="updateMaxPrice($event)"
+    />
+  </div>
+
+  <div class="price-values">
+    <span>${{ minPrice }}</span>
+    <span>${{ maxPrice }}</span>
+  </div>
+
+  <button (click)="applyFilter()">Apply</button>
+</div>

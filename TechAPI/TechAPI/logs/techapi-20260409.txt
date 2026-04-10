@@ -1,0 +1,36 @@
+2026-04-09 14:47:16.180 +04:00 [INF] Starting TechStore API
+2026-04-09 14:47:16.339 +04:00 [INF] Now listening on: https://localhost:54518
+2026-04-09 14:47:16.342 +04:00 [INF] Now listening on: http://localhost:54519
+2026-04-09 14:47:16.424 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-09 14:47:16.427 +04:00 [INF] Hosting environment: Development
+2026-04-09 14:47:16.429 +04:00 [INF] Content root path: C:\Users\bekak\OneDrive\Desktop\TechStorBoth\TechAPI2\TechAPI
+2026-04-09 14:47:17.255 +04:00 [INF] HTTP GET / responded 404 in 24.3654 ms
+2026-04-09 14:48:23.578 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-09 14:48:23.878 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-04-09 14:48:24.091 +04:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-04-09 14:48:25.199 +04:00 [INF] Executed DbCommand (40ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-09 14:48:25.251 +04:00 [INF] HTTP GET /api/Products responded 200 in 1838.6417 ms
+2026-04-09 14:48:37.726 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-09 14:48:37.749 +04:00 [INF] Executed DbCommand (2ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-09 14:48:37.756 +04:00 [INF] HTTP GET /api/Products responded 200 in 37.8715 ms
+2026-04-09 14:48:39.363 +04:00 [INF] Getting products - Category: null, Limit: 40
+2026-04-09 14:48:39.429 +04:00 [INF] Executed DbCommand (1ms) [Parameters=[@p='40'], CommandType='"Text"', CommandTimeout='30']
+SELECT [p0].[ProductID], [p0].[CategoryID], [p0].[ImageURL], [p0].[Price], [p0].[ProductName], [p0].[StockQuantity], [c].[CategoryID], [c].[CategoryName]
+FROM (
+    SELECT TOP(@p) [p].[ProductID], [p].[CategoryID], [p].[ImageURL], [p].[Price], [p].[ProductName], [p].[StockQuantity]
+    FROM [Products] AS [p]
+) AS [p0]
+LEFT JOIN [Categories] AS [c] ON [p0].[CategoryID] = [c].[CategoryID]
+2026-04-09 14:48:39.441 +04:00 [INF] HTTP GET /api/Products responded 200 in 82.3684 ms

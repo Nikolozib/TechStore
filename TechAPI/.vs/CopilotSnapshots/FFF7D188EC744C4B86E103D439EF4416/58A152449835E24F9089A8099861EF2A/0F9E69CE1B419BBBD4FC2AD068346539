@@ -1,0 +1,90 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using TechAPI.Data;
+using TechAPI.Models;
+
+namespace TechAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class CartController : ControllerBase
+    {
+        private readonly TechStoreContext _context;
+
+        public CartController(TechStoreContext context)
+        {
+            _context = context;
+        }
+
+        // GET: api/cart/{userId} - Get user's cart items
+        [HttpGet("{userId}")]
+        public async Task<ActionResult<IEnumerable<Cart>>> GetCart(int userId)
+        {
+            var cart = await _context.Carts
+                .Include(c => c.Product)
+                .Where(c => c.UserID == userId)
+                .ToListAsync();
+            return cart;
+        }
+
+        // POST: api/cart - Add item to cart (or update quantity if exists)
+        [HttpPost]
+        public async Task<IActionResult> AddToCart([FromBody] CartAddDto dto)
+        {
+            // Validate user exists
+            if (!await _context.Users.AnyAsync(u => u.UserID == dto.UserID))
+                return BadRequest("User not found");
+
+            // Validate product exists
+            if (!await _context.Products.AnyAsync(p => p.ProductID == dto.ProductID))
+                return BadRequest("Product not found");
+
+            var existing = await _context.Carts
+                .FirstOrDefaultAsync(c =>
+                    c.UserID == dto.UserID &&
+                    c.ProductID == dto.ProductID);
+
+            if (existing != null)
+            {
+                existing.Quantity += dto.Quantity;
+            }
+            else
+            {
+                _context.Carts.Add(new Cart
+                {
+                    UserID = dto.UserID,
+                    ProductID = dto.ProductID,
+                    Quantity = dto.Quantity
+                });
+            }
+
+            await _context.SaveChangesAsync();
+            return Ok(new { message = "Item added to cart" });
+        }
+
+
+        // PUT: api/cart/{cartId} - Update quantity
+        [HttpPut("{cartId}")]
+        public async Task<IActionResult> UpdateCart(int cartId, [FromBody] int quantity)
+        {
+            var cartItem = await _context.Carts.FindAsync(cartId);
+            if (cartItem == null) return NotFound();
+
+            cartItem.Quantity = quantity;
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
+        // DELETE: api/cart/{cartId} - Remove item from cart
+        [HttpDelete("{cartId}")]
+        public async Task<IActionResult> RemoveFromCart(int cartId)
+        {
+            var cartItem = await _context.Carts.FindAsync(cartId);
+            if (cartItem == null) return NotFound();
+
+            _context.Carts.Remove(cartItem);
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+    }
+}

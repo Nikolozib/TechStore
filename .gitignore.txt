@@ -1,0 +1,11 @@
+# For Angular
+angular/node_modules/
+angular/.angular/
+angular/dist/
+
+# For backend (Node.js example)
+back/node_modules/
+back/.env
+
+# For SQL
+*.sql.bak

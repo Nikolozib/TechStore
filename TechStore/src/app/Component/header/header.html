@@ -1,0 +1,64 @@
+<nav #navbar>
+  <div class="NavFirstDiv" style="cursor: pointer" routerLink="/home">
+    <svg
+      preserveAspectRatio="none"
+      data-bbox="29.524 20 140.952 159.999"
+      viewBox="29.524 20 140.952 159.999"
+      height="40"
+      width="40"
+      xmlns="http://www.w3.org/2000/svg"
+      data-type="shape"
+      role="presentation"
+      aria-hidden="true"
+    >
+      <g>
+        <path
+          d="M48.72 116.149c20.255-4.434 35.332-9.881 45.216-16.341-10.01-5.954-25.276-11.591-45.783-16.912-12.426-3.166-18.629-8.614-18.629-16.341 0-4.307 1.326-7.663 3.979-10.071 2.653-2.408 5.747-3.611 9.284-3.611 5.179 0 11.871 4.782 20.081 14.347 8.21 9.565 19.388 18.462 33.533 26.697v-4.942c0-10.514-1.674-21.029-5.02-31.543-3.346-10.512-5.02-17.925-5.02-22.232 0-4.939 1.357-8.71 4.072-11.305C93.149 21.3 96.402 20 100.189 20c4.421 0 7.799 1.442 10.136 4.322 2.338 2.866 3.505 6.492 3.505 10.878 0 2.883-1.768 9.659-5.305 20.349-3.536 10.705-5.179 23.483-4.925 38.369 10.389-7.332 16.72-11.877 18.992-13.65 2.289-1.773 5.005-4.37 8.177-7.79 9.11-9.77 14.776-15.486 17.003-17.134 2.211-1.646 5.288-2.471 9.219-2.471 3.79 0 6.995 1.361 9.584 4.102 2.605 2.724 3.901 6.017 3.901 9.866 0 7.822-5.716 12.921-17.146 15.281-19.07 3.976-34.701 9.866-46.89 17.688l3.237 1.884c9.993 5.938 24.691 10.862 44.079 14.775 11.145 2.264 16.72 7.759 16.72 16.469 0 4.656-1.642 8.091-4.925 10.309-3.283 2.2-6.506 3.31-9.662 3.31-5.305 0-12.504-5.4-21.597-16.214-9.093-10.799-18.44-18.574-28.039-23.326l-2.653-1.315v2.661c0 14.947 1.8 27.395 5.399 37.339 3.6 9.944 5.398 16.057 5.398 18.336 0 4.181-1.422 7.886-4.261 11.115-2.842 3.23-6.536 4.846-11.082 4.846-4.168 0-7.451-1.52-9.851-4.56-2.4-3.04-3.601-6.715-3.601-11.022 0-1.141 2.148-9.09 6.442-23.847 4.294-14.757 5.747-25.493 4.357-32.208l-.568-2.661c-10.736 5.954-20.777 14.251-30.122 24.891-9.345 10.64-16.924 15.961-22.734 15.961-4.546 0-7.925-1.33-10.136-3.991-2.211-2.661-3.316-5.511-3.316-8.551-.003-9.122 6.391-15.075 19.195-17.862z"
+        ></path>
+      </g>
+    </svg>
+    <h2>Technology Shop</h2>
+  </div>
+
+  <div class="NavMiddleDiv">
+    <a routerLink="/home">Home</a>
+    <a [routerLink]="['/home']" fragment="products">Products</a>
+    <a href="#Brands">Brands</a>
+    <a href="https://www.instagram.com/nikoloz_bocho/">Instagram</a>
+    <a routerLink="/products">Shop</a>
+
+    <div class="user-menu" (click)="$event.stopPropagation()">
+      <button class="user-button" type="button" (click)="onAvatarClick()">
+        <span class="user-badge" aria-hidden="true">{{ isLoggedIn ? userInitial : '?' }}</span>
+        <span class="user-label" *ngIf="isLoggedIn">{{ firstName }}</span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="user-card" *ngIf="showAvatarMenu">
+        <div class="user-card-top">
+          <div class="user-card-badge" aria-hidden="true">{{ userInitial }}</div>
+          <div class="user-card-meta">
+            <div class="user-card-name">{{ fullName }}</div>
+            <div class="user-card-email">{{ email }}</div>
+          </div>
+        </div>
+
+        <button class="logout-btn" type="button" (click)="logout()">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="NavLastDiv">
+    <div class="cart-icon" [routerLink]="['/cart']" style="cursor: pointer">
+      <svg width="30" height="30" viewBox="0 0 197.7 166">
+        <path
+          d="M197.9 55.9L169.9 127.4 64.5 127.4 27.6 29.8 0 29.8 0.2 16.7 36.5 16.7 73.4 114.3 160.9 114.3 183 55.9"
+        ></path>
+        <circle cx="143.8" cy="153" r="13"></circle>
+        <circle cx="90.8" cy="153" r="13"></circle>
+      </svg>
+
+      <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+    </div>
+  </div>
+</nav>

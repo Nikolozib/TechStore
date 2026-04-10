@@ -1,0 +1,11 @@
+<div class="backdrop" (click)="closeModal()"></div>
+
+<div class="modal">
+  <h2>Sign In Required</h2>
+  <p>You need to sign in to add items to your cart.</p>
+
+  <div class="actions">
+    <a routerLink="/sign-in" (click)="closeModal()">Sign In</a>
+    <button (click)="closeModal()">Cancel</button>
+  </div>
+</div>
