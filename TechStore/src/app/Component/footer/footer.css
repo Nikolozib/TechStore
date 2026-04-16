@@ -103,3 +103,62 @@ a {
   flex-direction: column;
   width: 50%;
 }
+
+@media (max-width: 992px) {
+  .footer-container {
+    height: auto;
+    padding: 28px 16px;
+  }
+
+  h2 {
+    font-size: 32px;
+    margin-top: 30px;
+  }
+
+  .LeftDiv,
+  .RightDiv {
+    width: 45%;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .LeftDiv,
+  .RightDiv {
+    width: 100%;
+    height: auto;
+    padding: 16px 10px;
+    border-left: none;
+    border-right: none;
+  }
+
+  h3 {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+
+  h2 {
+    margin-top: 14px;
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 576px) {
+  .RightDiv {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .RightLeftDiv,
+  .RightRightDiv {
+    width: 100%;
+  }
+
+  a {
+    font-size: 15px;
+  }
+}

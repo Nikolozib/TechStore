@@ -177,3 +177,76 @@
     transform: translateY(0);
   }
 }
+
+@media (max-width: 1200px) {
+  .details-wrapper {
+    gap: 36px;
+    padding: 40px 30px;
+  }
+
+  .image-box {
+    flex-basis: 360px;
+  }
+}
+
+@media (max-width: 992px) {
+  .details-wrapper {
+    flex-direction: column;
+    padding: 30px 20px;
+    margin-top: 72px;
+  }
+
+  .image-box {
+    width: 100%;
+    flex-basis: auto;
+    height: 280px;
+  }
+
+  .faq-section {
+    padding: 52px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .info-box h1 {
+    font-size: 26px;
+  }
+
+  .info-box h2 {
+    font-size: 22px;
+  }
+
+  .add-to-cart-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 20px;
+  }
+
+  .faq-container h2 {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+
+  .faq-question {
+    padding: 16px 14px;
+  }
+
+  .faq-answer {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .details-wrapper {
+    padding: 22px 12px;
+  }
+
+  .image-box {
+    padding: 18px;
+    height: 240px;
+  }
+
+  .faq-section {
+    padding: 38px 12px;
+  }
+}

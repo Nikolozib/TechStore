@@ -20,21 +20,79 @@ export class SignUpPage {
   email = '';
   password = '';
   error = '';
+  emailHint = '';
   isLoading = false;
+  readonly blockedPasswords = new Set([
+    'password',
+    'password123',
+    '12345678',
+    'qwerty123',
+    'admin123',
+    'letmein',
+    'welcome123'
+  ]);
+
+  get trimmedName(): string {
+    return this.name.trim();
+  }
+
+  get normalizedEmail(): string {
+    return this.email.trim().toLowerCase();
+  }
+
+  get passwordChecks() {
+    const value = this.password;
+    const lowered = value.toLowerCase();
+    const containsName = this.trimmedName.length > 2 && lowered.includes(this.trimmedName.toLowerCase());
+    const emailPrefix = this.normalizedEmail.split('@')[0] || '';
+    const containsEmailPart = emailPrefix.length > 2 && lowered.includes(emailPrefix);
+
+    return {
+      minLength: value.length >= 8,
+      hasUpper: /[A-Z]/.test(value),
+      hasLower: /[a-z]/.test(value),
+      hasNumber: /\d/.test(value),
+      hasSpecial: /[^A-Za-z0-9]/.test(value),
+      noSpaces: !/\s/.test(value),
+      notCommon: !this.blockedPasswords.has(lowered),
+      notPersonal: !(containsName || containsEmailPart)
+    };
+  }
+
+  get isPasswordStrong(): boolean {
+    const checks = this.passwordChecks;
+    return Object.values(checks).every(Boolean);
+  }
+
+  get canSubmit(): boolean {
+    return !!this.trimmedName && !!this.normalizedEmail && this.isPasswordStrong && !this.isLoading;
+  }
+
+  onEmailInput(): void {
+    this.email = this.normalizedEmail;
+    this.error = '';
+    this.emailHint = '';
+  }
 
   onSignUp() {
     this.error = '';
+    this.emailHint = '';
 
-    if (!this.name || !this.email || !this.password) {
+    if (!this.trimmedName || !this.normalizedEmail || !this.password) {
       this.error = 'All fields are required';
+      return;
+    }
+
+    if (!this.isPasswordStrong) {
+      this.error = 'Use a stronger password. Follow all password checks below.';
       return;
     }
 
     this.isLoading = true;
 
     const credentials = {
-      username: this.name,
-      email: this.email,
+      username: this.trimmedName,
+      email: this.normalizedEmail,
       password: this.password
     };
 
@@ -50,7 +108,8 @@ export class SignUpPage {
         this.isLoading = false;
         
         if (error.status === 409) {
-          this.error = 'Email already exists';
+          this.error = 'This email is already used. Try signing in or use another email.';
+          this.emailHint = `"${this.normalizedEmail}" is already registered.`;
         } else {
           this.error = 'Registration failed. Please try again.';
         }

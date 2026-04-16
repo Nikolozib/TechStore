@@ -1,13 +1,17 @@
 <div class="auth-container">
   <div class="auth-card">
+    <div class="card-glow"></div>
     <div class="auth-header">
       <a class="back-link" routerLink="/home">← Back</a>
     </div>
+    <p class="auth-eyebrow">TechStore Access</p>
     <h2>Create Account</h2>
-    <p class="subtitle">Join us and start shopping</p>
+    <p class="subtitle">Join us and start shopping with a polished premium experience.</p>
 
     <form (ngSubmit)="onSignUp()">
+      <label class="field-label" for="signup-name">Full Name</label>
       <input
+        id="signup-name"
         type="text"
         name="name"
         [(ngModel)]="name"
@@ -16,16 +20,22 @@
         required
       />
 
+      <label class="field-label" for="signup-email">Email</label>
       <input
+        id="signup-email"
         type="email"
         name="email"
         [(ngModel)]="email"
+        (ngModelChange)="onEmailInput()"
         placeholder="Email"
         autocomplete="email"
         required
       />
+      <p class="field-hint" *ngIf="emailHint">{{ emailHint }}</p>
 
+      <label class="field-label" for="signup-password">Password</label>
       <input
+        id="signup-password"
         type="password"
         name="password"
         [(ngModel)]="password"
@@ -33,10 +43,23 @@
         autocomplete="new-password"
         required
       />
+      <div class="password-rules">
+        <p class="rules-title">Password must include:</p>
+        <p [class.rule-ok]="passwordChecks.minLength">At least 8 characters</p>
+        <p [class.rule-ok]="passwordChecks.hasUpper">One uppercase letter (A-Z)</p>
+        <p [class.rule-ok]="passwordChecks.hasLower">One lowercase letter (a-z)</p>
+        <p [class.rule-ok]="passwordChecks.hasNumber">One number (0-9)</p>
+        <p [class.rule-ok]="passwordChecks.hasSpecial">One special character</p>
+        <p [class.rule-ok]="passwordChecks.noSpaces">No spaces</p>
+        <p [class.rule-ok]="passwordChecks.notCommon">Not a common password</p>
+        <p [class.rule-ok]="passwordChecks.notPersonal">Cannot include your name or email</p>
+      </div>
 
       <p class="error" *ngIf="error">{{ error }}</p>
 
-      <button type="submit" [disabled]="isLoading">
+      <p class="field-hint">Name can be repeated. Email must be unique.</p>
+
+      <button class="primary-btn" type="submit" [disabled]="!canSubmit">
         {{ isLoading ? 'Creating…' : 'Create Account' }}
       </button>
     </form>

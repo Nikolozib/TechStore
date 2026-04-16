@@ -125,3 +125,103 @@
   border: none;
   cursor: pointer;
 }
+
+@media (max-width: 1200px) {
+  .headline {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 992px) {
+  .Main {
+    padding: 64px 0;
+  }
+
+  .headline {
+    font-size: 52px;
+    margin-bottom: 34px;
+  }
+
+  .carousel {
+    height: 460px;
+  }
+
+  .card {
+    width: 320px;
+    height: 420px;
+    padding: 18px;
+  }
+
+  .card img {
+    height: 260px;
+  }
+
+  .arrow {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .headline {
+    font-size: 40px;
+    text-align: center;
+  }
+
+  .carousel {
+    height: 420px;
+  }
+
+  .card {
+    width: 280px;
+    height: 380px;
+  }
+
+  .card h4 {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  .arrow.left {
+    left: 10px;
+  }
+
+  .arrow.right {
+    right: 10px;
+  }
+
+  .view-all {
+    width: 170px;
+    height: 56px;
+    font-size: 24px;
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 576px) {
+  .Main {
+    padding-top: 52px;
+  }
+
+  .headline {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .carousel {
+    height: 390px;
+  }
+
+  .card {
+    width: 240px;
+    height: 340px;
+    padding: 14px;
+  }
+
+  .card img {
+    height: 220px;
+  }
+
+  .arrow {
+    font-size: 42px;
+  }
+}

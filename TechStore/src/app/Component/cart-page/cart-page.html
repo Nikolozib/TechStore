@@ -1,6 +1,20 @@
 <app-header></app-header>
+<div class="cart-shell">
 <div class="cart-container">
-  <h2 class="cart-title">Shopping Cart ({{ getTotalItems() }} items)</h2>
+  <section class="cart-hero">
+    <div class="cart-hero-copy">
+      <p class="cart-eyebrow">Your Basket</p>
+      <h2 class="cart-title">Shopping Cart</h2>
+      <p class="cart-subtitle">
+        Keep track of your favorite tech picks in one polished space before checkout.
+      </p>
+    </div>
+
+    <div class="cart-hero-badge">
+      <span class="cart-hero-count">{{ getTotalItems() }}</span>
+      <span class="cart-hero-label">items selected</span>
+    </div>
+  </section>
 
   <!-- Loading State -->
   <div *ngIf="isLoading" class="loading">
@@ -16,7 +30,7 @@
   <div *ngIf="!isLoading && !error && cartItems.length === 0" class="empty-cart">
     <div class="empty-cart-icon">🛒</div>
     <h3>Your cart is empty</h3>
-    <p>Start shopping to add items to your cart!</p>
+    <p>Start shopping to add premium tech to your bag.</p>
     <button class="btn-primary" (click)="continueShopping()">
       Continue Shopping
     </button>
@@ -29,6 +43,7 @@
     <div class="cart-items-list">
       <div class="cart-item" *ngFor="let item of cartItems">
         <div class="item-info">
+          <span class="item-tag">TechStore pick</span>
           <h3>{{ item.productName }}</h3>
           <p class="item-price">${{ item.price.toFixed(2) }}</p>
           <p class="item-subtotal">
@@ -62,6 +77,10 @@
 
     <!-- Cart Summary -->
     <div class="cart-summary">
+      <div class="summary-header">
+        <p class="summary-eyebrow">Order Summary</p>
+        <h3>Ready when you are</h3>
+      </div>
       <div class="summary-row">
         <span>Subtotal ({{ getTotalItems() }} items):</span>
         <span>${{ getTotal().toFixed(2) }}</span>
@@ -82,5 +101,6 @@
     </div>
 
   </div>
+</div>
 </div>
 <app-footer></app-footer>

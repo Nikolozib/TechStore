@@ -4314,11 +4314,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\bekak\\OneDrive\\Desktop\\TechStorBoth\\TechAPI2\\TechAPI\\TechAPI.csproj",
+      "projectUniqueName": "C:\\Users\\bekak\\OneDrive\\Desktop\\TechStoreGit\\TechAPI\\TechAPI\\TechAPI.csproj",
       "projectName": "TechAPI",
-      "projectPath": "C:\\Users\\bekak\\OneDrive\\Desktop\\TechStorBoth\\TechAPI2\\TechAPI\\TechAPI.csproj",
+      "projectPath": "C:\\Users\\bekak\\OneDrive\\Desktop\\TechStoreGit\\TechAPI\\TechAPI\\TechAPI.csproj",
       "packagesPath": "C:\\Users\\bekak\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\bekak\\OneDrive\\Desktop\\TechStorBoth\\TechAPI2\\TechAPI\\obj\\",
+      "outputPath": "C:\\Users\\bekak\\OneDrive\\Desktop\\TechStoreGit\\TechAPI\\TechAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -4351,7 +4351,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.200"
     },
     "frameworks": {
       "net10.0": {
@@ -4399,7 +4399,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

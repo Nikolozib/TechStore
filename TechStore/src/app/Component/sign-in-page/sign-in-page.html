@@ -1,13 +1,17 @@
 <div class="auth-container">
   <div class="auth-card">
+    <div class="card-glow"></div>
     <div class="auth-header">
       <a class="back-link" routerLink="/home">← Back</a>
     </div>
+    <p class="auth-eyebrow">TechStore Access</p>
     <h2>Welcome Back</h2>
-    <p class="subtitle">Sign in to continue shopping</p>
+    <p class="subtitle">Sign in to continue shopping with the same premium TechStore feel.</p>
 
     <form (ngSubmit)="onLogin()">
+      <label class="field-label" for="signin-email">Email</label>
       <input
+        id="signin-email"
         type="email"
         name="email"
         [(ngModel)]="email"
@@ -16,7 +20,9 @@
         required
       />
 
+      <label class="field-label" for="signin-password">Password</label>
       <input
+        id="signin-password"
         type="password"
         name="password"
         [(ngModel)]="password"
@@ -27,7 +33,7 @@
 
       <p class="error" *ngIf="error">{{ error }}</p>
 
-      <button type="submit" [disabled]="isLoading">
+      <button class="primary-btn" type="submit" [disabled]="isLoading">
         {{ isLoading ? 'Signing in…' : 'Sign In' }}
       </button>
     </form>

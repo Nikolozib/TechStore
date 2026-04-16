@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TechAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13e04fe6b943742bf78b65d3ddd75aeb253482a1")]
 [assembly: System.Reflection.AssemblyProductAttribute("TechAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TechAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

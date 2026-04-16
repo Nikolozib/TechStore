@@ -3,106 +3,194 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f6f7fb;
+  padding: 7rem 1rem 2rem;
+  background: #f3ede3;
 }
 
 .auth-card {
-  background: white;
-  width: 380px;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 440px);
+  padding: 2rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(243, 237, 227, 0.98), rgba(236, 227, 213, 0.95));
+  border: 1px solid rgba(48, 48, 37, 0.14);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.card-glow {
+  position: absolute;
+  top: -110px;
+  right: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(205, 187, 160, 0.55), rgba(205, 187, 160, 0));
+  pointer-events: none;
+}
+
+.auth-header,
+form,
+.switch,
+.home-row,
+.auth-card h2,
+.subtitle,
+.auth-eyebrow {
+  position: relative;
+  z-index: 1;
 }
 
 .auth-header {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: 0.8rem;
 }
 
 .back-link {
-  color: #111;
+  color: #303025;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
 }
 
 .back-link:hover {
-  text-decoration: underline;
+  color: #303025;
+}
+
+.auth-eyebrow {
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #303025;
 }
 
 .auth-card h2 {
-  margin-bottom: 5px;
+  margin: 0.5rem 0 0.55rem;
   text-align: center;
+  font-size: 2.2rem;
+  color: #303025;
 }
 
 .subtitle {
   text-align: center;
-  color: #777;
-  margin-bottom: 25px;
+  color: rgba(48, 48, 37, 0.72);
+  margin-bottom: 1.7rem;
+  line-height: 1.6;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-label {
+  margin-bottom: 0.45rem;
+  color: #303025;
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
 .auth-card input {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  padding: 0.95rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(48, 48, 37, 0.14);
+  background: rgba(243, 237, 227, 0.82);
   outline: none;
+  color: #303025;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-.auth-card button {
+.auth-card input:focus {
+  border-color: rgba(48, 48, 37, 0.38);
+  box-shadow: 0 0 0 4px rgba(48, 48, 37, 0.12);
+  transform: translateY(-1px);
+}
+
+.primary-btn {
   width: 100%;
-  padding: 12px;
-  border: none;
-  background: black;
-  color: white;
-  font-weight: bold;
-  border-radius: 8px;
+  margin-top: 0.35rem;
+  padding: 0.95rem 1rem;
+  border: 2px solid rgba(48, 48, 37, 0.15);
+  background: linear-gradient(135deg, #ded1bc, #cdbba0);
+  color: #303025;
+  font-weight: 900;
+  border-radius: 16px;
   cursor: pointer;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-.auth-card button:disabled {
+.primary-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.auth-card button:hover {
-  opacity: 0.9;
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16);
+  border-color: rgba(48, 48, 37, 0.3);
 }
 
 .error {
-  color: red;
-  font-size: 14px;
-  margin-bottom: 10px;
+  color: #b43c31;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
 }
 
 .switch {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 1.2rem;
+  color: rgba(48, 48, 37, 0.78);
 }
 
 .switch a {
-  font-weight: bold;
+  font-weight: 900;
+  color: #303025;
   cursor: pointer;
 }
 
 .home-row {
   display: flex;
   justify-content: center;
-  margin-top: 12px;
+  margin-top: 0.95rem;
 }
 
 .home-btn {
   display: inline-block;
-  padding: 10px 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  padding: 0.82rem 1.1rem;
+  border: 1px solid rgba(48, 48, 37, 0.15);
+  border-radius: 14px;
   text-decoration: none;
-  color: #111;
-  background: #fff;
+  color: #303025;
+  background: rgba(243, 237, 227, 0.86);
+  font-weight: 800;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
 .home-btn:hover {
-  background: #f3f4f6;
+  background: #eae1d2;
+  border-color: rgba(48, 48, 37, 0.26);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding-top: 6rem;
+  }
+
+  .auth-card {
+    padding: 1.35rem;
+    border-radius: 22px;
+  }
+
+  .auth-card h2 {
+    font-size: 1.9rem;
+  }
 }

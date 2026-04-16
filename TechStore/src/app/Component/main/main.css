@@ -91,3 +91,86 @@ button[type="button"]:hover {
     display: flex;
     flex-direction: column;
 }
+
+@media (max-width: 1200px) {
+    .MainDiv {
+        height: 760px;
+    }
+
+    h2 {
+        font-size: 78px;
+    }
+
+    h3 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 992px) {
+    .MainDiv {
+        height: 680px;
+    }
+
+    .text-content {
+        gap: 100px;
+        padding: 0 24px;
+    }
+
+    h2 {
+        font-size: 60px;
+    }
+
+    h3 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    input[type="button"],
+    button[type="button"] {
+        width: 180px;
+        height: 64px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .MainDiv {
+        height: 560px;
+    }
+
+    .text-content {
+        gap: 48px;
+        padding: 0 16px;
+    }
+
+    h2 {
+        font-size: 44px;
+        line-height: 1.05;
+    }
+
+    h3 {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 576px) {
+    .MainDiv {
+        height: 500px;
+    }
+
+    h2 {
+        font-size: 36px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    input[type="button"],
+    button[type="button"] {
+        width: 160px;
+        height: 56px;
+        font-size: 16px;
+    }
+}

@@ -48,3 +48,20 @@
   background: #eee;
   cursor: pointer;
 }
+
+@media (max-width: 576px) {
+  .modal {
+    width: calc(100% - 24px);
+    padding: 18px 14px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions a,
+  .actions button {
+    width: 100%;
+    text-align: center;
+  }
+}
