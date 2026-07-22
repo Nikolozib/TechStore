@@ -46,10 +46,7 @@ export class CartService {
     
     return this.http.get<CartItem[]>(this.API_URL).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      tap(items => {
-        console.log('✅ Cart loaded:', items.length, 'items');
-        this.cartItemsSubject.next(items);
-      }),
+      tap(items => this.cartItemsSubject.next(items)),
       catchError(this.handleError),
       finalize(() => this.loadingSubject.next(false))
     );
@@ -63,13 +60,11 @@ export class CartService {
       Quantity: quantity
     };
 
-    console.log('🛒 Adding to cart:', request);
     this.loadingSubject.next(true);
 
     return this.http.post<CartResponse>(this.API_URL, request).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
-      tap(response => {
-        console.log('✅ Added to cart:', response.message);
+      tap(() => {
         // Refresh cart after adding
         this.getCart().subscribe();
       }),
@@ -85,13 +80,11 @@ export class CartService {
       Quantity: quantity
     };
 
-    console.log(`📝 Updating cart item ${cartId} to quantity ${quantity}`);
     this.loadingSubject.next(true);
 
     return this.http.put<void>(`${this.API_URL}/${cartId}`, request).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
       tap(() => {
-        console.log('✅ Cart updated');
         // Refresh cart after updating
         this.getCart().subscribe();
       }),
@@ -103,13 +96,11 @@ export class CartService {
   // ========== REMOVE FROM CART ==========
   
   removeFromCart(cartId: number): Observable<void> {
-    console.log(`🗑️ Removing cart item ${cartId}`);
     this.loadingSubject.next(true);
 
     return this.http.delete<void>(`${this.API_URL}/${cartId}`).pipe(
       timeout(this.REQUEST_TIMEOUT_MS),
       tap(() => {
-        console.log('✅ Item removed from cart');
         // Refresh cart after removing
         this.getCart().subscribe();
       }),

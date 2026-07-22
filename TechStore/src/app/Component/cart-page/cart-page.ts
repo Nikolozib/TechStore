@@ -41,7 +41,6 @@ export class CartPage implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(items => {
         this.cartItems = items;
-        console.log('✅ Cart updated:', items.length, 'items');
       });
   }
 
@@ -58,12 +57,11 @@ export class CartPage implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          console.log('✅ Cart loaded:', data.length, 'items');
           this.cartItems = data;
           this.isLoading = false;
         },
         error: (err) => {
-          console.error('❌ Failed to load cart:', err);
+          console.error('Failed to load cart:', err);
           this.isLoading = false;
           
           if (err?.name === 'TimeoutError') {
@@ -79,17 +77,12 @@ export class CartPage implements OnInit, OnDestroy {
   }
 
   increase(item: CartItem): void {
-    console.log(`➕ Increasing ${item.productName} to ${item.quantity + 1}`);
-    
     this.cartService.updateQuantity(item.cartID, item.quantity + 1)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          console.log('✅ Quantity increased');
-          // Cart will auto-refresh via cartItems$ subscription
-        },
+        // Cart will auto-refresh via cartItems$ subscription
         error: (err) => {
-          console.error('❌ Failed to increase quantity:', err);
+          console.error('Failed to increase quantity:', err);
           alert('Failed to update quantity. Please try again.');
         }
       });
@@ -97,21 +90,15 @@ export class CartPage implements OnInit, OnDestroy {
 
   decrease(item: CartItem): void {
     if (item.quantity <= 1) {
-      console.log('⚠️ Cannot decrease below 1');
       return;
     }
-    
-    console.log(`➖ Decreasing ${item.productName} to ${item.quantity - 1}`);
-    
+
     this.cartService.updateQuantity(item.cartID, item.quantity - 1)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          console.log('✅ Quantity decreased');
-          // Cart will auto-refresh via cartItems$ subscription
-        },
+        // Cart will auto-refresh via cartItems$ subscription
         error: (err) => {
-          console.error('❌ Failed to decrease quantity:', err);
+          console.error('Failed to decrease quantity:', err);
           alert('Failed to update quantity. Please try again.');
         }
       });
@@ -121,18 +108,13 @@ export class CartPage implements OnInit, OnDestroy {
     if (!confirm(`Remove "${item.productName}" from cart?`)) {
       return;
     }
-    
-    console.log(`🗑️ Removing ${item.productName} from cart`);
-    
+
     this.cartService.removeFromCart(item.cartID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          console.log('✅ Item removed');
-          // Cart will auto-refresh via cartItems$ subscription
-        },
+        // Cart will auto-refresh via cartItems$ subscription
         error: (err) => {
-          console.error('❌ Failed to remove item:', err);
+          console.error('Failed to remove item:', err);
           alert('Failed to remove item. Please try again.');
         }
       });
@@ -155,8 +137,8 @@ export class CartPage implements OnInit, OnDestroy {
       alert('Your cart is empty');
       return;
     }
-    
-    // Navigate to checkout page
-    this.router.navigate(['/checkout']);
+
+    // No checkout flow exists yet on the backend or frontend.
+    alert('Checkout is not available yet. Please check back soon.');
   }
 }

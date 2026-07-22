@@ -97,14 +97,13 @@ export class SignUpPage {
     };
 
     this.authService.register(credentials).subscribe({
-      next: (response) => {
-        console.log('✅ Registration successful:', response.username);
+      next: () => {
         this.isLoading = false;
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
         this.router.navigateByUrl(returnUrl || '/home');
       },
       error: (error) => {
-        console.error('❌ Registration failed:', error);
+        console.error('Registration failed:', error);
         this.isLoading = false;
         
         if (error.status === 409) {

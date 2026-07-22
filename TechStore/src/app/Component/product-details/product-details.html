@@ -1,10 +1,4 @@
-<!-- ALTERNATIVE VERSION: If you want to keep the login modal instead of redirecting -->
-
 <app-header></app-header>
-
-<!-- Keep the modal if you prefer showing a popup instead of redirecting to login page -->
-<app-login-required-modal *ngIf="showAuthModal" (close)="showAuthModal = false">
-</app-login-required-modal>
 
 <div *ngIf="isLoadingProduct" class="details-wrapper">
   <div class="info-box">

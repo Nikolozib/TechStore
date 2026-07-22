@@ -10,12 +10,11 @@ import { AuthService } from '../../Services/auth';
 
 import { Header } from '../header/header';
 import { Footer } from '../footer/footer';
-import { LoginRequiredModal } from '../login-required-modal/login-required-modal';
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [CommonModule, RouterLink, Header, Footer, LoginRequiredModal],
+  imports: [CommonModule, RouterLink, Header, Footer],
   templateUrl: './product-details.html',
   styleUrls: ['./product-details.css'],
 })
@@ -26,8 +25,7 @@ export class ProductDetails implements OnInit, OnDestroy {
   loadError = '';
   openFAQ: number | null = null;
   isAddingToCart = false;
-  showAuthModal = false;  // Keep this if using modal
-  
+
   // Services
   private authService = inject(AuthService);
   private cartService = inject(CartService);
@@ -37,10 +35,6 @@ export class ProductDetails implements OnInit, OnDestroy {
 
   // Subscription management
   private destroy$ = new Subject<void>();
-
-  // ========== CONFIGURATION ==========
-  // Set this to false if you want to redirect to login instead of showing modal
-  private USE_MODAL = false;  // Change to true if you want the modal
 
   // ========== LIFECYCLE HOOKS ==========
 
@@ -77,10 +71,9 @@ export class ProductDetails implements OnInit, OnDestroy {
             next: (product) => {
               this.product = product;
               this.isLoadingProduct = false;
-              console.log('✅ Product loaded:', product.productName);
             },
             error: (error) => {
-              console.error('❌ Failed to load product:', error);
+              console.error('Failed to load product:', error);
               this.isLoadingProduct = false;
               const status = typeof error?.status === 'number' ? error.status : undefined;
               if (status === 404) this.loadError = 'Product not found.';
@@ -106,23 +99,14 @@ export class ProductDetails implements OnInit, OnDestroy {
 
     // Check authentication
     if (!this.authService.isAuthenticated()) {
-      console.log('User not authenticated');
-      
-      if (this.USE_MODAL) {
-        // Show modal
-        this.showAuthModal = true;
-      } else {
-        // Redirect to login
-        this.router.navigate(['/login'], {
-          queryParams: { returnUrl: this.router.url }
-        });
-      }
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url }
+      });
       return;
     }
 
     // Prevent double-clicking
     if (this.isAddingToCart) {
-      console.log('Already adding to cart, please wait...');
       return;
     }
 
@@ -130,18 +114,15 @@ export class ProductDetails implements OnInit, OnDestroy {
     const productId = this.product.productID;
     const productName = this.product.productName;
 
-    console.log(`🛒 Adding "${productName}" (ID: ${productId}) to cart...`);
-
     this.cartService.addToCart(productId, 1)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response) => {
-          console.log('✅ Success:', response.message);
+        next: () => {
           this.showSuccessMessage(productName);
           this.isAddingToCart = false;
         },
         error: (error) => {
-          console.error('❌ Error adding to cart:', error);
+          console.error('Error adding to cart:', error);
           this.handleAddToCartError(error);
           this.isAddingToCart = false;
         }
@@ -154,14 +135,10 @@ export class ProductDetails implements OnInit, OnDestroy {
     if (error.message?.includes('Unauthorized')) {
       // Don't forcibly log out here. Just ask user to sign in again.
       // (401 can happen for many reasons: missing header, API restarted, etc.)
-      if (this.USE_MODAL) {
-        this.showAuthModal = true;
-      } else {
-        alert('Please sign in to add items to your cart.');
-        this.router.navigate(['/login'], {
-          queryParams: { returnUrl: this.router.url }
-        });
-      }
+      alert('Please sign in to add items to your cart.');
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url }
+      });
     } else if (error.message?.includes('Cannot connect')) {
       alert('Cannot connect to server. Please make sure the API is running.');
     } else {

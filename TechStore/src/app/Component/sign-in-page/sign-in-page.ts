@@ -37,14 +37,13 @@ export class SignInPage {
     };
 
     this.authService.login(credentials).subscribe({
-      next: (response) => {
-        console.log('✅ Login successful:', response.username);
+      next: () => {
         this.isLoading = false;
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
         this.router.navigateByUrl(returnUrl || '/home');
       },
       error: (error) => {
-        console.error('❌ Login failed:', error);
+        console.error('Login failed:', error);
         this.isLoading = false;
         
         if (error.status === 401) {

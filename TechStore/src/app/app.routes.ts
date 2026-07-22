@@ -8,7 +8,7 @@ import { ShippingPolicy } from './Component/shipping-policy/shipping-policy';
 import { TermsAndConditions } from './Component/terms-and-conditions/terms-and-conditions';
 import { RefundPolicy } from './Component/refund-policy/refund-policy';
 import { ProductDetails } from './Component/product-details/product-details';
-import { LoginRequiredModal } from './Component/login-required-modal/login-required-modal';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: 'login', redirectTo: 'sign-in', pathMatch: 'full' },
@@ -24,6 +24,7 @@ export const routes: Routes = [
 
   {
     path: 'cart',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./Component/cart-page/cart-page').then(m => m.CartPage),
   },

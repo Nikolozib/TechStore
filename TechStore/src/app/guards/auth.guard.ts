@@ -15,7 +15,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   }
 
   // Not authenticated, redirect to login with return URL
-  console.log('🔒 Access denied. Redirecting to login...');
   router.navigate(['/login'], {
     queryParams: { returnUrl: state.url }
   });
