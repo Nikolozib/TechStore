@@ -25,7 +25,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   // If no token, proceed without modification
   if (!token) {
-    console.warn('⚠️ No auth token found for request:', req.url);
     return next(req);
   }
 
@@ -35,8 +34,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       Authorization: `Bearer ${token}`
     }
   });
-
-  console.log('🔐 Auth header added to:', req.method, req.url);
 
   return next(authReq);
 };

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
@@ -62,19 +63,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.SaveToken = true;
-        // Accept Authorization header or access_token query param (dev fallback)
         options.Events = new JwtBearerEvents
         {
-            OnMessageReceived = context =>
-            {
-                // Support ?access_token=... (useful if headers get stripped by proxy/SSR)
-                var token = context.Request.Query["access_token"].ToString();
-                if (!string.IsNullOrWhiteSpace(token))
-                {
-                    context.Token = token;
-                }
-                return Task.CompletedTask;
-            },
             OnAuthenticationFailed = context =>
             {
                 Log.Error("Authentication failed: {Error}", context.Exception.Message);
@@ -92,18 +82,31 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         {
             ValidateIssuer = true,
             ValidateAudience = true,
-            // Dev QoL: don't expire sessions while developing.
-            // Keep lifetime validation enabled in non-development environments.
-            ValidateLifetime = !builder.Environment.IsDevelopment(),
+            ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtAudience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            ClockSkew = TimeSpan.Zero
+            ClockSkew = TimeSpan.FromSeconds(30)
         };
     });
 
 builder.Services.AddAuthorization();
+
+// ============================================
+// Rate Limiting (brute-force protection on auth endpoints)
+// ============================================
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddFixedWindowLimiter("AuthPolicy", limiterOptions =>
+    {
+        limiterOptions.Window = TimeSpan.FromMinutes(1);
+        limiterOptions.PermitLimit = 10;
+        limiterOptions.QueueLimit = 0;
+    });
+});
 
 // ============================================
 // CORS
@@ -142,8 +145,8 @@ builder.Services.AddSwaggerGen();
 // ============================================
 // Health Checks
 // ============================================
-//builder.Services.AddHealthChecks()
-    //.AddDbContextCheck<TechStoreContext>();
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<TechStoreContext>();
 
 // ============================================
 // Build App
@@ -187,10 +190,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapControllers();
 
-//app.MapHealthChecks("/health");
+app.MapHealthChecks("/health");
 
 // ============================================
 // Run Application

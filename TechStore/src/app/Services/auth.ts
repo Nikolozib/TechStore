@@ -151,8 +151,6 @@ export class AuthService {
 
     // Update state
     this.currentUserSubject.next(user);
-    
-    console.log('✅ Authentication successful:', user);
   }
 
   private clearAuthData(): void {
@@ -161,7 +159,6 @@ export class AuthService {
       localStorage.removeItem(this.USER_KEY);
     }
     this.currentUserSubject.next(null);
-    console.log('🔓 Logged out');
   }
 
   private loadUserFromStorage(): User | null {

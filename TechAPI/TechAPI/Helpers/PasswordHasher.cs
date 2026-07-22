@@ -14,13 +14,12 @@ namespace TechAPI.Helpers
             var salt = new byte[SaltSize];
             rng.GetBytes(salt);
 
-            using var pbkdf2 = new Rfc2898DeriveBytes(
+            var hash = Rfc2898DeriveBytes.Pbkdf2(
                 password,
                 salt,
                 Iterations,
-                HashAlgorithmName.SHA256);
-
-            var hash = pbkdf2.GetBytes(HashSize);
+                HashAlgorithmName.SHA256,
+                HashSize);
 
             return $"{Convert.ToBase64String(salt)}:{Convert.ToBase64String(hash)}";
         }
@@ -36,13 +35,12 @@ namespace TechAPI.Helpers
                 var salt = Convert.FromBase64String(parts[0]);
                 var hash = Convert.FromBase64String(parts[1]);
 
-                using var pbkdf2 = new Rfc2898DeriveBytes(
+                var computedHash = Rfc2898DeriveBytes.Pbkdf2(
                     password,
                     salt,
                     Iterations,
-                    HashAlgorithmName.SHA256);
-
-                var computedHash = pbkdf2.GetBytes(HashSize);
+                    HashAlgorithmName.SHA256,
+                    HashSize);
 
                 return CryptographicOperations.FixedTimeEquals(hash, computedHash);
             }

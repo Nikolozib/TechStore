@@ -1,9 +1,0 @@
-﻿namespace TechAPI.Models
-{
-    public class CartAddDto
-    {
-        public int UserID { get; set; }
-        public int ProductID { get; set; }
-        public int Quantity { get; set; } = 1;
-    }
-}

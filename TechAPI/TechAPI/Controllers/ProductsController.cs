@@ -18,13 +18,17 @@ namespace TechAPI.Controllers
             _logger = logger;
         }
 
+        private const int MaxLimit = 100;
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetAll(
             [FromQuery] string? category = null,
             [FromQuery] int limit = 40,
             CancellationToken cancellationToken = default)
         {
-            _logger.LogInformation("Getting products - Category: {Category}, Limit: {Limit}", 
+            limit = Math.Clamp(limit, 1, MaxLimit);
+
+            _logger.LogInformation("Getting products - Category: {Category}, Limit: {Limit}",
                 category, limit);
 
             var query = _context.Products
